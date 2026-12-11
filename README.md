@@ -1,4 +1,4 @@
-# Movies App
+# Pelis XD
 
 Catálogo de películas hecho con JavaScript Vanilla para el proyecto final de Desarrollo Web 1 (2026-02). Las películas se piden a una API REST pública y se muestran en tarjetas con paginación.
 
