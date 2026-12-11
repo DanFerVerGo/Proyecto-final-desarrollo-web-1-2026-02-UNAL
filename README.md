@@ -4,8 +4,8 @@ Catálogo de películas hecho con JavaScript Vanilla para el proyecto final de D
 
 Integrantes:
 
-- Nombre Apellido (cédula)
-- Nombre Apellido (cédula)
+- Daniel Fernando Verdecia Goyeneche: 1006456802
+- Juan Diego Cardenas Acevedo: 1018231065
 
 ## API utilizada
 
