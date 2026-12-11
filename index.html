@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="author" content="Daniel Fernando Verdecia Goyeneche & Juan Diego Cardenas Acevedo">
+    <meta name="description" content="Pelis que consume una API REST publica, buenas bonitas y baratas.">
+
+    <title>Peliculas Piratas XD</title>
+
+    <link rel="icon" type="image/svg+xml" href="img/logo.jpg">
+
+    <link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body>
+
+
+    <!--copos de navidad-->
+    <div class="nieve" aria-hidden="true"></div>
+
+
+    <header>
+
+        <h1 class="logo">
+           Pelis los parceros Daniel Fernando Verdecia Goyeneche & Juan Diego Cardenas Acevedo
+        </h1>
+
+    </header>
+
+
+    <main>
+
+        <div class="barra">
+
+            <h2>Todas las pelis</h2>
+
+            <span id="resumen"></span>
+
+        </div>
+
+
+
+        <p id="cargando" class="estado" role="status">
+            Parce espere un momento...
+        </p>
+
+
+        <div id="error" class="estado" role="alert" hidden>
+
+            <p id="mensaje-error">Hay un error :,,c</p>
+
+
+            <button id="reintentar" type="button">
+
+                Reintentar
+            </button>
+
+
+        </div>
+
+        <!--tarjetas se crean desde js/views/home.js-->
+        <section id="grilla" class="grilla" aria-label="Listado de películas"></section>
+
+        <div id="paginacion"></div>
+
+    </main>
+
+
+
+    <footer>
+
+        <p>&copy; 
+            2026 pelis piraticas XD.
+        </p>
+
+    </footer>
+
+
+    <script type="module" src="js/main.js">
+
+    </script>
+
+
+
+</body>
+
+</html>
