@@ -1,5 +1,6 @@
-//recibe una peli de la API y devuelve la tarjeta lista para insertar
-export function crearTarjeta(pelicula) {
+//recibe una peli de la API y devuelve la tarjeta lista para insertar.
+//alHacerClick se llama cuando eligen la tarjeta (clic, Enter o espacio)
+export function crearTarjeta(pelicula, alHacerClick) {
 
 
     
@@ -80,6 +81,23 @@ export function crearTarjeta(pelicula) {
 
 
     tarjeta.append(poster, info);
+
+
+    //se puede abrir con el teclado igual que un boton
+    tarjeta.tabIndex = 0;
+    tarjeta.setAttribute("role", "button");
+    tarjeta.setAttribute("aria-label", "Ver detalles de " + pelicula.title);
+
+    tarjeta.addEventListener("click", () => alHacerClick(pelicula));
+
+    tarjeta.addEventListener("keydown", (evento) => {
+
+        if (evento.key === "Enter" || evento.key === " ") {
+
+            evento.preventDefault();
+            alHacerClick(pelicula);
+        }
+    });
 
     return tarjeta;
 }

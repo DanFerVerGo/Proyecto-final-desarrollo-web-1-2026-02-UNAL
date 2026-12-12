@@ -110,6 +110,7 @@ main {
     background: var(--tarjeta);
     border: 1px solid var(--borde);
     border-radius: 8px;
+    cursor: pointer;
     transition: transform 0.2s, border-color 0.2s;
 }
 
@@ -117,6 +118,11 @@ main {
 .card:hover {
     transform: translateY(-4px);
     border-color: #3b3b44;
+}
+
+.card:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
 }
 
 
@@ -260,6 +266,146 @@ footer {
     color: #6b6b73;
     font-size: 0.75rem;
 }
+
+/*ventana de detalles*/
+body.sin-scroll {
+    overflow: hidden;
+}
+
+.modal {
+    width: min(760px, calc(100% - 32px));
+    max-height: calc(100vh - 32px);
+    margin: auto;
+    padding: 0;
+    background: var(--tarjeta);
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+}
+
+.modal::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.modal-caja {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+
+.modal-cerrar {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-cerrar:hover {
+    background: var(--rojo);
+}
+
+.modal-poster {
+    width: 160px;
+    flex-shrink: 0;
+    align-self: center;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.modal-contenido h2 {
+    padding-right: 30px;
+    font-size: 1.3rem;
+}
+
+.modal-contenido h3 {
+    margin-top: 16px;
+    margin-bottom: 4px;
+    color: var(--rojo);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.modal-contenido p,
+.modal-reparto {
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.modal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 16px;
+    margin-top: 6px;
+    color: var(--gris);
+}
+
+.modal-meta .puntaje {
+    margin-top: 0;
+    color: var(--texto);
+}
+
+.modal-generos {
+    margin-top: 4px;
+    color: var(--gris);
+}
+
+.modal-cargando {
+    margin-top: 24px;
+    color: var(--gris);
+}
+
+.modal-reparto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+}
+
+.modal-reparto li {
+    padding: 3px 10px;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    font-size: 0.8rem;
+}
+
+.modal-aviso {
+    margin-top: 16px;
+    color: var(--gris);
+    font-style: italic;
+}
+
+.modal-fuente {
+    margin-top: 20px;
+    color: #6b6b73;
+    font-size: 0.7rem !important;
+}
+
+@media (min-width: 600px) {
+
+    .modal-caja {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .modal-poster {
+        width: 220px;
+        align-self: flex-start;
+    }
+}
+
 
 /*nieve de navidad*/
 .nieve {

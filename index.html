@@ -70,6 +70,54 @@
     </main>
 
 
+    <!--detalles de la peli, se llena desde js/components/modal.js-->
+    <dialog id="modal" class="modal" aria-labelledby="modal-titulo">
+
+        <div class="modal-caja">
+
+            <button id="modal-cerrar" class="modal-cerrar" type="button" aria-label="Cerrar">&times;</button>
+
+            <div id="modal-poster" class="poster modal-poster">
+                <img src="" alt="">
+            </div>
+
+            <div class="modal-contenido">
+
+                <h2 id="modal-titulo"></h2>
+
+                <p class="modal-meta">
+                    <span><strong>Año de lanzamiento:</strong> <span id="modal-anio"></span></span>
+                    <span id="modal-puntaje" class="puntaje"></span>
+                </p>
+
+                <p id="modal-generos" class="modal-generos"></p>
+
+                <p id="modal-cargando" class="modal-cargando" role="status">Buscando info de la peli...</p>
+
+                <div id="modal-datos" hidden>
+
+                    <h3>Sinopsis</h3>
+                    <p id="modal-sinopsis"></p>
+
+                    <h3>Estudio</h3>
+                    <p id="modal-estudios"></p>
+
+                    <h3>Reparto</h3>
+                    <ul id="modal-reparto" class="modal-reparto"></ul>
+
+                    <p id="modal-aviso" class="modal-aviso" hidden></p>
+
+                    <p class="modal-fuente">Info de Wikidata y Wikipedia.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
 
     <footer>
 
