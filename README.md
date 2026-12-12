@@ -7,17 +7,19 @@ Integrantes:
 - Daniel Fernando Verdecia Goyeneche: 1006456802
 - Juan Diego Cardenas Acevedo: 1018231065
 
-## API utilizada
+## APIs utilizadas
+
+### Lista de películas: DevsApiHub
 
 [DevsApiHub, API de películas](https://devsapihub.com/docs/api-movies)
 
-Se usa un solo endpoint con una petición GET:
+La lista sale de un solo endpoint, con una petición GET:
 
 ```
 GET https://devsapihub.com/api-movies
 ```
 
-Devuelve un arreglo de películas (al hacer el proyecto eran 30). De cada una se usan `title`, `year`, `image_url` y `stars` (calificación de 0 a 5).
+Devuelve un arreglo de películas (al hacer el proyecto eran 30). De cada una se usan `title`, `year`, `image_url` y `stars` (calificación de 0 a 5) en la tarjeta. En la ventana de detalles también se usan `genre` y `description`.
 
 Esta API no trae paginación propia, así que la lista se pide una sola vez y se divide en páginas de 12 tarjetas en el navegador. El tamaño de página se cambia en la constante `POR_PAGINA` de `js/views/home.js`.
 
@@ -41,26 +43,29 @@ movies-app/
 ├── css/
 │   └── styles.css
 ├── img/
-│   └── favicon.svg
+│   └── logo.jpg
 └── js/
     ├── main.js
     ├── components/
     │   ├── card.js
+    │   ├── modal.js
     │   ├── pagination.js
     │   └── snow.js
     ├── services/
-    │   └── api.js
+    │   ├── api.js
+    │   └── detalles.js
     └── views/
         └── home.js
 ```
 
-- `index.html`: estructura de la página. Las tarjetas no están escritas aquí, se crean con JavaScript.
-- `css/styles.css`: estilos de la página, las tarjetas, la paginación y la nieve.
+- `index.html`: estructura de la página y de la ventana de detalles (`<dialog>`). Las tarjetas no están escritas aquí, se crean con JavaScript.
+- `css/styles.css`: estilos de la página, las tarjetas, la ventana de detalles, la paginación y la nieve.
+- `img/logo.jpg`: ícono de la pestaña del navegador.
 - `js/main.js`: punto de entrada. Pide las películas al servicio y se las pasa a la vista.
 - `js/services/api.js`: `obtenerPeliculas()`, que hace el `fetch` con `async` y `await`.
 - `js/services/detalles.js`: `obtenerDetalles()`, busca la sinopsis, el estudio y el reparto en Wikidata y Wikipedia.
-- `js/components/card.js`: `crearTarjeta()`, devuelve la tarjeta de una película con póster, título, año y calificación. Se puede abrir con clic, Enter o espacio.
-- `js/components/modal.js`: `abrirModal()`, muestra la ventana de detalles. Se cierra con la X, con Esc o haciendo clic afuera.
+- `js/components/card.js`: `crearTarjeta()`, devuelve la tarjeta de una película con póster, título, año y calificación. Al hacer clic, o con Enter o espacio, abre la ventana de detalles.
+- `js/components/modal.js`: `abrirModal()`, muestra la ventana de detalles con los datos de la película y lo que devuelve `obtenerDetalles()`. Se cierra con la X, con Esc o haciendo clic afuera.
 - `js/components/pagination.js`: `crearPaginacion()`, devuelve la barra con los botones de página.
 - `js/components/snow.js`: `iniciarNieve()`, efecto de nieve decorativo. Crea los copos con JavaScript y los anima con CSS.
 - `js/views/home.js`: vista principal. Divide la lista en páginas, dibuja las tarjetas y muestra los mensajes de carga y de error.
