@@ -1,5 +1,6 @@
 import { crearTarjeta } from "../components/card.js";
 import { crearPaginacion } from "../components/pagination.js";
+import { abrirModal } from "../components/modal.js";
 
 
 
@@ -80,7 +81,7 @@ function dibujarPagina() {
     grilla.innerHTML = "";
     peliculas.slice(desde, hasta).forEach((pelicula) => {
 
-        grilla.appendChild(crearTarjeta(pelicula));
+        grilla.appendChild(crearTarjeta(pelicula, abrirModal));
 
 
     });
